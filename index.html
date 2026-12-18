@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Document batch recovery</title>
+<link rel="stylesheet" href="report.css">
+<script src="evidence/report-data.js" defer></script>
+<script src="report.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <strong><span class="folio" aria-hidden="true"></span> Document operations</strong>
+    <span>Fictional batch test</span>
+  </header>
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-copy">
+      <p>Scanned PDF processing</p>
+      <h1 id="headline"><span id="title-count"></span> pages,<br>accounted for.</h1>
+      <p>Scan a batch, recover from a process exit, and keep disputed records out of the cleared totals.</p>
+    </div>
+    <div class="metrics" aria-label="Scored batch results">
+      <div><strong id="exact"></strong><span>Eligible pages cleared exactly</span></div>
+      <div><strong id="blocked"></strong><span>Planted exceptions blocked</span></div>
+      <div><strong id="false"></strong><span>False clears</span></div>
+      <div><strong id="delta"></strong><span>Eligible value held for review</span></div>
+    </div>
+  </section>
+  <nav class="navigation" aria-label="Report views">
+    <button id="show-overview" type="button" aria-controls="overview" aria-pressed="true">Recovery overview</button>
+    <button id="show-queue" type="button" aria-controls="queue" aria-pressed="false">Exception queue</button>
+    <a href="evidence/exceptions.xlsx">Download workbook</a>
+  </nav>
+  <section id="overview">
+    <section class="timeline" aria-label="Interruption and replay results">
+      <article><span>Checkpoint</span><strong id="checkpoint"></strong><p>Pages committed before exit</p></article>
+      <article><span>Resume</span><strong id="resume"></strong><p>Pages processed after restart</p></article>
+      <article><span>Replay</span><strong id="replay"></strong><p>Pages processed on unchanged rerun</p></article>
+    </section>
+    <section class="case" aria-labelledby="case-heading">
+      <div class="case-story">
+        <span class="badge">Both held</span>
+        <h2 id="case-heading">Same reference.<br>Different totals.</h2>
+        <p id="case-ref"></p>
+        <p id="case-expected"></p>
+      </div>
+      <div class="pair" id="source-pair"></div>
+    </section>
+    <footer class="foot"><span id="run-scope"></span><span id="clear-variance"></span><span id="input-guard"></span></footer>
+  </section>
+  <section id="queue" aria-labelledby="queue-title" hidden>
+    <div class="list-controls">
+      <h2 id="queue-title">Exceptions and excluded copies</h2>
+      <label for="filter">Show</label>
+      <select id="filter"><option value="all">All exclusions</option><option value="HOLD">Review holds</option><option value="DUPLICATE">Exact duplicates</option></select>
+    </div>
+    <p id="queue-status" role="status"></p>
+    <div id="queue-items"></div>
+  </section>
+</main>
+</body>
+</html>

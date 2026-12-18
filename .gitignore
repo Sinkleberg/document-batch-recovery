@@ -1,0 +1,7 @@
+__pycache__/
+node_modules/
+run-*/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
