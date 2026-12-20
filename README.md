@@ -1,5 +1,7 @@
 # Document batch recovery
 
+![PDF batch recovery. Processing resumed after 523 saved pages. All 1,000 pages were accounted for.](evidence/cover.png)
+
 [Open the offline report](index.html) · [Download the exception workbook](evidence/exceptions.xlsx)
 
 ![Recovery report showing 1,000 accounted-for pages, the process interruption, and two scanned totals for the same reference](evidence/document-batch.png)
